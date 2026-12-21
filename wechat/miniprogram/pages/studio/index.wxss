@@ -1,0 +1,33 @@
+.paper{padding:0 32rpx 68rpx;padding-bottom:calc(68rpx + env(safe-area-inset-bottom))}
+.bar{height:110rpx;border-bottom:1rpx solid #e2ded7;font-size:34rpx}
+.seal{display:inline-block;color:#fff;background:#b33f35;text-align:center;font-size:30rpx;border-radius:10rpx;width:52rpx;line-height:52rpx;margin-right:6rpx}
+
+.panel,.warn,.bubble{background:white;border-radius:20rpx;border:1rpx solid #e3ded7;padding:28rpx;margin:28rpx 0;white-space:pre-wrap}
+.warn{background:#fdf0e8;color:#9c382b;font-size:26rpx}
+.bubble{background:#e4ebe9;margin-left:80rpx}
+.ink{background:#1c3444;color:#f6f1e6}
+.rack{width:100%;white-space:nowrap;margin-top:20rpx}
+.sample,.frame{display:inline-block;text-align:center;padding:12rpx;border:1rpx solid #e3ded7;border-radius:14rpx;background:#fff;margin-right:15rpx;font-size:25rpx}
+.sample image{display:block;width:223rpx;height:200rpx;margin-bottom:10rpx;border-radius:10rpx}
+.frame{width:610rpx}
+.thumb{height:108rpx;width:108rpx;border-radius:12rpx}
+.photo,.drawing{display:block;width:100%;height:420rpx;margin:18rpx 0}
+.line{padding-top:20rpx;margin-top:20rpx;border-top:1rpx solid #ece9e1;font-size:26rpx}
+button.chip{font-size:25rpx;padding:16rpx 6rpx;margin-top:8rpx}
+button.choice{text-align:left;padding:20rpx;font-size:26rpx}
+.mask{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;background:rgba(20,32,40,.45);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:#fff;border-radius:24rpx 24rpx 0 0;max-height:88vh;padding:36rpx 36rpx 80rpx}
+switch{transform:scale(.8)}
+.phase0 .title{font-size:66rpx;line-height:1.28;color:#233331;margin-bottom:8rpx}
+.phase0 .title text{color:#a53927}
+.scrollScene,.rippleScene{overflow:hidden;position:relative;height:442rpx;margin:-10rpx -32rpx 0}
+.scrollScene image,.rippleScene image{width:100%;height:100%;display:block}
+.rippleScene{height:395rpx;margin:0 -32rpx}
+.fade{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(#f8f7f4,rgba(248,247,244,0) 22%,rgba(248,247,244,0) 77%,#f8f7f4)}
+.wxTree{position:fixed;pointer-events:none;left:0;top:8vh;width:100%;height:88vh;opacity:.23}
+.wxTree.dimmed{opacity:.12}
+.phase3 .bar,.chatScene,.phase3 .warn{position:relative}
+.chatScene .panel{background:rgba(255,255,253,.9)}
+.chatScene .bubble{color:#fff;background:#28413f}
+.chatScene .wxReply{background:rgba(255,255,253,.98);color:#1b2d2b;line-height:1.85;font-size:30rpx;white-space:pre-wrap;overflow-wrap:anywhere}
+.phase3 .dim{color:#455853}

@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>非遗造物局 · 互动体验</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: #fff7de;
+        background: #12262d;
+        font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        background: radial-gradient(ellipse at top, var(--mid), var(--bg) 65%);
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        padding: 0;
+        touch-action: manipulation;
+      }
+      button:focus-visible {
+        outline: 2px solid #f1c47c;
+        outline-offset: 3px;
+      }
+      #shell {
+        width: min(100%, 450px);
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 14px;
+        padding: 21px 18px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      #head {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+        font-size: 12px;
+        letter-spacing: 1.3px;
+      }
+      #sound {
+        width: 35px;
+        height: 32px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        border: 1px solid #ffecbb66;
+        border-radius: 50%;
+      }
+      #sound i {
+        width: 2px;
+        background: currentColor;
+        height: 6px;
+      }
+      #sound i:nth-child(2) {
+        height: 15px;
+      }
+      #sound i:nth-child(3) {
+        height: 11px;
+      }
+      #sound[aria-pressed='false'] {
+        opacity: 0.65;
+        text-decoration: line-through;
+      }
+      #sound[aria-pressed='false']::after {
+        content: '';
+        position: absolute;
+        width: 22px;
+        height: 1px;
+        background: white;
+        transform: rotate(-40deg);
+      }
+      #ruler {
+        flex: 1;
+        margin: 0 10px;
+        border-top: 1px solid #ffecbb48;
+      }
+      h1 {
+        margin: 0;
+        text-align: center;
+        font:
+          700 27px/1.4 'Songti SC',
+          'Noto Serif SC',
+          serif;
+        letter-spacing: 2px;
+      }
+      #field {
+        position: relative;
+        width: min(89%, 285px);
+        aspect-ratio: 1;
+        margin: 10px auto;
+        touch-action: none;
+        user-select: none;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: relative;
+        filter: drop-shadow(0 8px 20px #061a2088);
+      }
+      #halo {
+        position: absolute;
+        inset: -8px;
+        border: 1px solid #ffe3a663;
+        box-shadow: 0 0 0 5px #dcb26812;
+        border-radius: 50%;
+      }
+      #halo:before,
+      #halo:after {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        background: #ffe0a7;
+        content: '';
+        left: calc(50% - 4px);
+        top: -4px;
+        transform: rotate(45deg);
+      }
+      #halo:after {
+        top: auto;
+        bottom: -4px;
+      }
+      #field.square #halo {
+        border-radius: 8px;
+      }
+      #field.square #halo:before,
+      #field.square #halo:after {
+        display: none;
+      }
+      #field.done #halo {
+        animation: done 0.85s ease-out;
+      }
+      @keyframes done {
+        0% {
+          box-shadow: 0 0 0 0 #f6c266;
+        }
+        100% {
+          box-shadow: 0 0 0 45px transparent;
+        }
+      }
+      #note {
+        font-size: 14px;
+        line-height: 1.65;
+        text-align: center;
+        min-height: 43px;
+        display: grid;
+        place-items: center;
+        white-space: pre-line;
+      }
+      #buttons {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        justify-content: center;
+      }
+      #buttons button {
+        border-radius: 40px;
+        min-height: 44px;
+        flex: 1;
+        padding: 6px 11px;
+        border: 1px solid #ffecbb80;
+        font-size: 14px;
+      }
+      #buttons button:last-child {
+        background: #fbefd0;
+        color: #172c36;
+        font-weight: 600;
+        max-width: 230px;
+      }
+      #bar {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        align-items: center;
+        font-size: 13px;
+        color: #ffe7ad;
+        font-variant-numeric: tabular-nums;
+      }
+      #bar button {
+        display: inline-flex;
+        align-items: center;
+        height: 33px;
+      }
+      #bar .color {
+        width: 30px;
+        height: 30px;
+        box-shadow: inset 0 0 0 1px #fff8;
+        border-radius: 50%;
+        touch-action: none;
+      }
+      #bar .color.chosen {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bar:empty {
+        display: none;
+      }
+      #pause {
+        position: absolute;
+        inset: 0;
+        padding: 20px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 23px;
+        background: #071c29e9;
+        z-index: 3;
+        display: flex;
+      }
+      #pause[hidden] {
+        display: none;
+      }
+      #resume {
+        border: 1px solid #ffe6ac;
+        padding: 12px 26px;
+        border-radius: 40px;
+      }
+      #poster {
+        width: min(75%, 272px);
+        border-radius: 5px;
+        box-shadow: 0 20px 40px #001e2955;
+      }
+      #field[hidden],
+      #poster[hidden] {
+        display: none;
+      }
+      #chapter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 7px;
+      }
+      #chapter i {
+        width: 16px;
+        height: 2px;
+        background: #fff4;
+      }
+      #chapter .past {
+        background: #f3cf89;
+      }
+      @media (max-height: 535px) {
+        #shell {
+          gap: 8px;
+          padding: 10px 16px;
+        }
+        #field {
+          width: min(70%, 43dvh);
+        }
+        #poster {
+          width: 47%;
+        }
+        h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="shell">
+      <div id="head">
+        <span id="brand"></span><span id="ruler"></span
+        ><span id="timer"></span>　<button
+          id="sound"
+          aria-label="切换声音"
+          aria-pressed="true"
+        >
+          <i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+      <h1></h1>
+      <div id="field">
+        <div id="halo"></div>
+        <canvas
+          width="640"
+          height="640"
+          tabindex="0"
+          aria-label="操作画布"
+        ></canvas>
+      </div>
+      <img id="poster" alt="个人非遗作品海报" hidden />
+      <div id="bar"></div>
+      <div id="note" aria-live="polite"></div>
+      <div id="buttons"></div>
+      <div id="chapter"></div>
+      <div id="pause" hidden>
+        <b id="pauseTxt"></b><button id="resume">继续体验</button>
+      </div>
+    </main>
+    <script type="application/json" id="settings">
+      __SETTINGS__
+    </script>
+    <script>
+      'use strict'
+      const el = (id) => document.getElementById(id)
+      const p = JSON.parse(el('settings').textContent)
+      const type = p.i - 4,
+        colors = p.colors
+      const game = document.querySelector('canvas'),
+        g = game.getContext('2d'),
+        art = new Image()
+      const field = el('field'),
+        notice = el('note'),
+        bar = el('bar'),
+        timer = el('timer')
+      document.title = p.name
+      document.body.style.setProperty('--bg', colors[0])
+      document.body.style.setProperty('--mid', colors[1])
+      el('brand').textContent = p.archive.slice(0, 14)
+      let audio,
+        sound = true,
+        stage = 0,
+        running = false,
+        started = 0,
+        timeLeft = p.sec,
+        pausedAt = 0,
+        paused = false
+      let turns,
+        inks,
+        choice,
+        step,
+        cursor,
+        pressed,
+        traced,
+        frame,
+        history = [],
+        assist = false,
+        topScore = 0,
+        lastBeat = -1,
+        elapsed = 0,
+        flash = 0,
+        showOriginal = false
+      const needed = [3, 4, 3, 8][type],
+        relaxed = p.relaxed
+      const guides = [
+        '点一下发光的起点，就能自动描完这一笔。',
+        '点击白框图块使它自动转正，金框表示已完成。',
+        '选好颜色后，点击画面即可依次填色。',
+        '随金环靠拢点击，辅助模式下不会因点慢而丢失进度。',
+      ]
+      let lastMove = 0,
+        helping = false
+      function tone(key = 0, delay = 0, duration = 0.5) {
+        if (!sound) return
+        try {
+          audio =
+            audio || new (window.AudioContext || window.webkitAudioContext)()
+          if (audio.state === 'suspended') audio.resume().catch(() => {})
+          const osc = audio.createOscillator(),
+            volume = audio.createGain(),
+            t = audio.currentTime + delay
+          osc.type = 'sine'
+          osc.frequency.value = [
+            392, 440, 523.25, 587.33, 659.25, 784, 880, 1046.5,
+          ][key % 8]
+          volume.gain.setValueAtTime(0.0001, t)
+          volume.gain.exponentialRampToValueAtTime(0.11, t + 0.012)
+          volume.gain.exponentialRampToValueAtTime(0.0001, t + duration)
+          osc.connect(volume)
+          volume.connect(audio.destination)
+          osc.start(t)
+          osc.stop(t + duration + 0.02)
+        } catch {}
+      }
+      el('sound').onclick = () => {
+        sound = !sound
+        el('sound').setAttribute('aria-pressed', sound)
+        tone(3)
+      }
+      function button(text, fn, host = el('buttons')) {
+        const b = document.createElement('button')
+        b.textContent = text
+        b.onclick = fn
+        host.appendChild(b)
+        return b
+      }
+      const explain = [
+        '从发亮的圆点开始，沿金色虚线滑动。完成三笔，点亮纹样。',
+        '点击任一方块，顺时针旋转九十度。将四块图案拼合。',
+        '选一种颜色，点按或拖到纹样里。为三个扇区配色，再落款。',
+        '光圈缩至金色边沿时，点按画面。跟随八次拍点完成作品。',
+      ][type]
+      const prompts = [
+        '沿虚线描摹',
+        '点击转动方块',
+        '选择颜色并填入扇区',
+        '光圈与金环重合时点按',
+      ]
+      function screen(n, title, desc) {
+        stage = n
+        document.querySelector('h1').textContent = title
+        notice.textContent = desc
+        timer.textContent = ['序章', '教学', '挑战', '成品', '结算'][n]
+        bar.replaceChildren()
+        el('buttons').replaceChildren()
+        el('poster').hidden = n !== 4
+        field.hidden = n === 4
+        field.className =
+          (n === 2 && type === 1 ? 'square ' : '') + (n === 3 ? 'done' : '')
+        el('chapter').replaceChildren()
+        for (let j = 0; j < 5; j++) {
+          let l = document.createElement('i')
+          if (j <= n) l.className = 'past'
+          el('chapter').appendChild(l)
+        }
+        game.style.cursor = n === 2 ? 'pointer' : 'default'
+        game.setAttribute('aria-label', n === 2 ? explain : '作品预览')
+        draw()
+      }
+      function opening() {
+        lastMove = 0
+        helping = false
+        running = false
+        paused = false
+        timeLeft = p.sec
+        step = 0
+        turns = [1, 3, 2, 1]
+        inks = [-1, -1, -1]
+        choice = 1
+        traced = 0
+        assist = relaxed
+        pressed = false
+        showOriginal = false
+        topScore = 0
+        history = []
+        elapsed = 0
+        flash = 0
+        lastBeat = -1
+        cursor = 0
+        screen(
+          0,
+          p.name,
+          p.motif +
+            '　·　' +
+            p.kind +
+            '\n单局 ' +
+            p.sec +
+            ' 秒，完成后领取作品海报',
+        )
+        button('开始体验', () => {
+          tone(1)
+          guide()
+        })
+      }
+      function guide() {
+        screen(
+          1,
+          ['一笔成纹', '旋转归位', '三色入画', '跟着节拍'][type],
+          explain,
+        )
+        button('返回', opening)
+        button('进入挑战', start)
+      }
+      function start() {
+        screen(2, p.motif, relaxed ? '辅助模式 · ' + guides[type] : explain)
+        running = true
+        paused = false
+        started = performance.now()
+        tone(2)
+        if (type === 2) {
+          for (let i = 0; i < 5; i++) {
+            const b = button('', () => choose(i), bar)
+            b.className = 'color'
+            b.setAttribute('aria-label', '颜色 ' + (i + 1))
+            b.style.background = colors[i]
+            b.onpointerdown = (e) => {
+              choose(i)
+              b.setPointerCapture(e.pointerId)
+            }
+            b.onpointerup = (e) => {
+              const pos = coords(e)
+              if (Math.hypot(pos.x, pos.y) < 292) apply(pos)
+            }
+          }
+          choose(1)
+        } else bar.textContent = '0 / ' + needed
+        if (type !== 3) button('撤销', undo)
+        button('暂停', () => pause(false))
+        button(type === 2 ? '完成配色' : '提示', () => {
+          if (type === 2 && inks.every((x) => x !== -1)) finish()
+          else {
+            assist = true
+            notice.textContent =
+              type === 0
+                ? '从实心圆顺着线走，或按住空格描线。'
+                : type === 1
+                  ? '金框表示方向已正确，继续转动白框。'
+                  : type === 2
+                    ? '每个区域都要上色，再点完成配色。'
+                    : '听到节拍就点按，已扩大命中范围。'
+          }
+        })
+        tick()
+      }
+      function choose(i) {
+        choice = i
+        Array.from(bar.children).forEach((el, j) =>
+          el.classList.toggle('chosen', i === j),
+        )
+        tone(i)
+      }
+      function score() {
+        return [
+          step,
+          turns.filter((x) => x === 0).length,
+          inks.filter((x) => x !== -1).length,
+          step,
+        ][type]
+      }
+      function record() {
+        history.push([step, turns.slice(), inks.slice()])
+        if (history.length > 50) history.shift()
+      }
+      function undo() {
+        if (!history.length) {
+          traced = 0
+          notice.textContent = '当前是起点，可以直接开始。'
+          return
+        }
+        ;[step, turns, inks] = history.pop()
+        traced = 0
+        feedback()
+        tone(0)
+      }
+      function feedback() {
+        lastMove = elapsed
+        helping = false
+        if (type !== 2) bar.textContent = score() + ' / ' + needed
+        notice.textContent =
+          score() === needed ? '配色已齐，点击完成配色。' : prompts[type]
+        if (score() >= needed && type !== 2) finish()
+      }
+      function pause(over) {
+        if (!running) return
+        const extra = over && relaxed
+        if (extra) over = false
+        paused = true
+        pausedAt = performance.now()
+        cancelAnimationFrame(frame)
+        el('pause').hidden = false
+        el('pauseTxt').textContent = over
+          ? '时间到了，再试一次吧'
+          : '本局已暂停'
+        if (extra) {
+          el('pauseTxt').textContent = '进度已保留，可以再加 30 秒'
+          el('resume').textContent = '加时继续'
+        } else el('resume').textContent = over ? '重新挑战' : '继续体验'
+        el('resume').onclick = () => {
+          el('pause').hidden = true
+          if (over) {
+            opening()
+            start()
+          } else {
+            started += performance.now() - pausedAt + (extra ? 30000 : 0)
+            if (extra) {
+              lastMove = 0
+              lastBeat = -1
+              topScore = 0
+            }
+            paused = false
+            tick()
+          }
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && running && !paused) pause(false)
+      })
+      function stroke(k, u) {
+        const a = (k * Math.PI * 2) / 3 - 1.57
+        const r = 52 + 207 * Math.sin(u * Math.PI),
+          ang = a + (u - 0.5) * 1.8
+        return [Math.cos(ang) * r, Math.sin(ang) * r]
+      }
+      function circle(x, y, r, fill, line, w = 2) {
+        g.beginPath()
+        g.arc(x, y, r, 0, Math.PI * 2)
+        if (fill) {
+          g.fillStyle = fill
+          g.fill()
+        }
+        if (line) {
+          g.strokeStyle = line
+          g.lineWidth = w
+          g.stroke()
+        }
+      }
+      function draw() {
+        g.setTransform(1, 0, 0, 1, 320, 320)
+        g.clearRect(-320, -320, 640, 640)
+        if (stage === 2 && type === 1) {
+          for (let i = 0; i < 4; i++) {
+            const j = i % 2,
+              k = Math.floor(i / 2)
+            g.save()
+            g.translate(j * 320 - 160, k * 320 - 160)
+            g.rotate((turns[i] * Math.PI) / 2)
+            g.drawImage(art, j * 256, k * 256, 256, 256, -155, -155, 310, 310)
+            g.strokeStyle = assist && turns[i] === 0 ? '#ffc248' : '#fff1cb'
+            g.lineWidth = assist && turns[i] === 0 ? 10 : 2
+            g.strokeRect(-155, -155, 310, 310)
+            g.restore()
+          }
+          return
+        }
+        g.save()
+        circle(0, 0, 310, null, '#e6c683', 6)
+        g.clip()
+        if (!showOriginal && (stage === 2 || stage === 1) && type === 0)
+          g.filter = 'grayscale(80%) brightness(55%)'
+        g.drawImage(art, -310, -310, 620, 620)
+        g.filter = 'none'
+        if (
+          type === 2 &&
+          (stage === 1 || stage === 2 || (stage === 3 && !showOriginal))
+        ) {
+          for (let j = 0; j < 3; j++) {
+            g.save()
+            g.rotate(-Math.PI / 2 + (j * 2 * Math.PI) / 3)
+            g.beginPath()
+            g.moveTo(0, 0)
+            g.arc(0, 0, 309, 0, (Math.PI * 2) / 3)
+            g.closePath()
+            if (inks[j] !== -1) {
+              g.globalCompositeOperation = 'color'
+              g.fillStyle = colors[inks[j]]
+              g.fill()
+              g.globalCompositeOperation = 'source-over'
+              g.globalAlpha = 0.24
+              g.fill()
+            } else {
+              g.fillStyle = '#f5e7d64d'
+              g.fill()
+            }
+            if (stage !== 3) {
+              g.strokeStyle = '#ffe0a2'
+              g.lineWidth = 4
+              g.stroke()
+            }
+            g.restore()
+          }
+        }
+        g.restore()
+        if (type === 0 && (stage === 1 || stage === 2)) {
+          for (let k = 0; k < 3; k++) {
+            g.beginPath()
+            for (let j = 0; j <= 100; j++) g.lineTo(...stroke(k, j / 100))
+            g.lineWidth = 6
+            g.setLineDash(k < step ? [] : [10, 10])
+            g.strokeStyle =
+              k === step ? '#ffedaa' : k < step ? '#f9c75c' : '#fff8'
+            g.stroke()
+            g.setLineDash([])
+          }
+          if (step < 3) {
+            g.beginPath()
+            for (let j = 0; j <= traced; j++) g.lineTo(...stroke(step, j / 100))
+            g.lineWidth = 12
+            g.strokeStyle = '#fff'
+            g.stroke()
+            let [x, y] = stroke(step, traced / 100)
+            circle(x, y, 22, '#f6bd58', '#fff', 5)
+            circle(x, y, 33 + 5 * Math.sin(elapsed / 120), null, '#fff8', 2)
+          }
+        }
+        if (type === 3 && (stage === 1 || stage === 2)) {
+          const phase = (elapsed % 850) / 850
+          circle(0, 0, 238, '#08172945', '#ffcf71', 7)
+          circle(
+            0,
+            0,
+            238 + (1 - phase) * 102,
+            null,
+            phase > 0.77 ? '#fff4a7' : '#fffc',
+            5,
+          )
+          circle(0, 0, 100, '#111928bd')
+          g.fillStyle = '#fff4bf'
+          g.font = 'bold 48px serif'
+          g.textAlign = 'center'
+          g.fillText(p.steps[step % p.steps.length], 0, 16, 183)
+        }
+        if (stage === 2 && flash > elapsed)
+          circle(0, 0, 310, null, '#ffe4a8', 13)
+      }
+      function tick() {
+        if (!running || paused) return
+        elapsed = performance.now() - started
+        timeLeft = Math.max(0, p.sec - Math.floor(elapsed / 1000))
+        timer.textContent = timeLeft + ' 秒'
+        if (!timeLeft) {
+          pause(true)
+          return
+        }
+        if (type === 3 && Math.floor(elapsed / 850) !== lastBeat) {
+          lastBeat = Math.floor(elapsed / 850)
+          if (lastBeat > 0) tone(1, 0, 0.14)
+        }
+        if (type === 0 && cursor > 0 && step < 3) {
+          traced += 2
+          if (traced >= 100) {
+            cursor = 0
+            completeLine()
+            if (!running) return
+          }
+        }
+        if (relaxed && !helping && elapsed - lastMove > 3000) {
+          notice.textContent =
+            type === 2 && score() === 3
+              ? '配色已齐，点击完成配色。'
+              : guides[type]
+          helping = true
+        }
+        draw()
+        frame = requestAnimationFrame(tick)
+      }
+      function coords(e) {
+        const b = game.getBoundingClientRect()
+        return {
+          x: ((e.clientX - b.left) * 640) / b.width - 320,
+          y: ((e.clientY - b.top) * 640) / b.height - 320,
+        }
+      }
+      function completeLine() {
+        record()
+        step++
+        traced = 0
+        pressed = false
+        flash = elapsed + 260
+        tone(step + 1)
+        feedback()
+      }
+      function apply({ x, y }) {
+        if (!running || paused) return
+        if (type === 0) {
+          if (relaxed && cursor === 0) {
+            const [sx, sy] = stroke(step, traced / 100)
+            if (Math.hypot(sx - x, sy - y) < 83) {
+              cursor = 2
+              return
+            }
+          }
+          if (cursor === 2) return
+          let best = traced
+          for (let j = traced; j <= Math.min(traced + 15, 100); j++) {
+            const [sx, sy] = stroke(step, j / 100)
+            if (Math.hypot(sx - x, sy - y) < (assist ? 61 : 32)) best = j
+          }
+          traced = best
+          if (traced >= 98) completeLine()
+        } else if (type === 1) {
+          const j = Number(x >= 0) + 2 * Number(y >= 0)
+          record()
+          turns[j] = relaxed ? 0 : (turns[j] + 1) % 4
+          tone(turns[j])
+          feedback()
+        } else if (type === 2) {
+          if (Math.hypot(x, y) > 315) return
+          const j =
+            relaxed && inks.includes(-1)
+              ? inks.indexOf(-1)
+              : Math.floor(
+                  ((Math.atan2(y, x) + Math.PI * 2.5) % (Math.PI * 2)) /
+                    ((Math.PI * 2) / 3),
+                )
+          record()
+          inks[j] = choice
+          tone(choice)
+          feedback()
+        } else {
+          const beat = Math.round(elapsed / 850)
+          if (beat < 1 || beat === topScore) return
+          if (
+            Math.abs(elapsed - beat * 850) <
+            (relaxed ? 430 : assist ? 360 : 220)
+          ) {
+            step++
+            topScore = beat
+            flash = elapsed + 225
+            tone(step % 7)
+            feedback()
+          } else notice.textContent = '跟着下一次金环亮起的时机点按。'
+        }
+      }
+      game.onpointerdown = (e) => {
+        if (stage === 3) {
+          showOriginal = true
+          draw()
+          return
+        }
+        if (!running) return
+        game.setPointerCapture(e.pointerId)
+        pressed = true
+        apply(coords(e))
+      }
+      game.onpointermove = (e) => {
+        if (pressed && type === 0 && stage === 2) apply(coords(e))
+      }
+      game.onpointerup =
+        game.onpointercancel =
+        game.onlostpointercapture =
+          () => {
+            pressed = false
+            if (stage === 3) {
+              showOriginal = false
+              draw()
+            }
+          }
+      game.onkeydown = (e) => {
+        if (!running || paused) return
+        if (e.code === 'Space') {
+          e.preventDefault()
+          if (type === 0) cursor = 1
+          if (type === 3 && !e.repeat) apply({ x: 0, y: 0 })
+        }
+        const j = Number(e.key) - 1
+        if (j >= 0 && j < 4 && type === 1)
+          apply({ x: j % 2 ? 80 : -80, y: j > 1 ? 80 : -80 })
+        if (j >= 0 && j < 3 && type === 2)
+          apply({ x: [100, 0, -100][j], y: [0, 160, 0][j] })
+      }
+      game.onkeyup = game.onblur = () => {
+        if (cursor === 1) cursor = 0
+      }
+      function finish() {
+        running = false
+        cancelAnimationFrame(frame)
+        tone(2)
+        tone(4, 0.1)
+        tone(7, 0.2, 0.9)
+        screen(
+          3,
+          '纹样已点亮',
+          p.motif +
+            '　·　用时 ' +
+            Math.max(1, Math.ceil(elapsed / 1000)) +
+            ' 秒\n按住画面可对比原样',
+        )
+        button('再玩一次', opening)
+        button('查看作品', poster)
+      }
+      function poster() {
+        const c = document.createElement('canvas')
+        c.width = 900
+        c.height = 1200
+        const ctx = c.getContext('2d')
+        ctx.fillStyle = colors[0]
+        ctx.fillRect(0, 0, 900, 1200)
+        ctx.strokeStyle = '#e2bc74'
+        ctx.lineWidth = 3
+        ctx.strokeRect(29, 29, 842, 1142)
+        ctx.textAlign = 'center'
+        ctx.fillStyle = '#fff3d4'
+        ctx.font = '32px sans-serif'
+        ctx.fillText(p.archive, 450, 115, 770)
+        ctx.font = 'bold 66px serif'
+        ctx.fillText(p.motif, 450, 222, 800)
+        ctx.drawImage(game, 132, 291, 636, 636)
+        ctx.font = '34px serif'
+        ctx.fillText(p.steps.slice(0, 4).join('　·　'), 450, 1010, 800)
+        ctx.font = '28px sans-serif'
+        ctx.fillText('非遗造物局　｜　' + p.name, 450, 1110, 800)
+        const data = c.toDataURL('image/png')
+        el('poster').src = data
+        screen(4, '我的作品签', p.process)
+        button('再玩一次', opening)
+        if(p.allowPoster)button('保存海报', () => {
+          if(!confirm('确认海报中的图样和产品文案均允许外发？'))return
+          const a = document.createElement('a')
+          a.href = data
+          a.download = p.name + '-海报.png'
+          a.click()
+        })
+      }
+      art.onload = opening
+      art.src = p.src
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+.silkCover .sourceLink {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 9px 0;
+  border-bottom: 1px solid #b6a17a;
+  color: var(--dark);
+  white-space: nowrap;
+}
+.silkCover .sourceLink:hover,
+.bambooNotes a,
+.bambooNotes .bambooTry,
+.bambooPicker button[aria-pressed='true'] {
+  color: var(--acc);
+}
+.bambooNotes {
+  display: grid;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  grid-template-columns: minmax(320px, 34fr) minmax(0, 66fr);
+  gap: clamp(22px, 3.8vw, 65px);
+  padding: clamp(36px, 5vw, 68px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.bambooNotes h2,
+.bambooNotes h3 {
+  color: var(--dark);
+}
+.bambooNotes h2 {
+  font: 700 clamp(22px, 2vw, 31px) / 1.4 var(--serif);
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.bambooNotes p {
+  color: var(--mut);
+  max-width: 46em;
+  line-height: 1.85;
+}
+.bambooPicker {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+}
+.bambooPicker button {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+.bambooPicker button[aria-pressed='true'] {
+  border-color: currentColor;
+  font-weight: 600;
+}
+.bambooNotes blockquote {
+  margin: 12px 0 18px;
+  max-width: 42em;
+  font: 500 clamp(16px, 1.3vw, 20px) / 1.85 var(--serif);
+}
+.bambooNotes h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+.bambooNotes .bambooTry {
+  font-weight: 600;
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .bambooNotes {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 370px) {
+  .silkCover .sourceLink {
+    font-size: 12px;
+  }
+  .silkCover .l7actions {
+    flex-wrap: wrap;
+  }
+}

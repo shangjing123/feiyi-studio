@@ -1,0 +1,548 @@
+.decisionLevels,
+.decisionLevels span,
+.gateTitle > div,
+.gateTitle > div span,
+.gateHead,
+.gateChecks,
+.gateTools,
+.gateTools > div,
+.gateItem,
+.gateFoot,
+.gateFoot > div,
+.gateTicks,
+.reviewLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.decisionLevels {
+  color: #656b72;
+  font-size: 13px;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 13px 0;
+}
+.decisionLevels button {
+  margin-left: auto;
+  color: #374c5f;
+}
+.decisionLevels i,
+.gatePoint {
+  width: 8px;
+  height: 8px;
+  background: #41776b;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.decisionLevels span:nth-child(2) i {
+  background: #bc852f;
+}
+.decisionLevels span:nth-child(3) i {
+  background: #bd4038;
+}
+.decisionLevels svg {
+  width: 16px;
+  height: 16px;
+}
+.gatePanel {
+  margin: 20px 0 32px;
+}
+.gateHead {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 26px 30px;
+  justify-content: space-between;
+  border-radius: 14px 14px 0 0;
+  color: #fbf8ed;
+  background: linear-gradient(123deg, #19293d, #253e4c);
+}
+.gateHead:after {
+  content: '';
+  width: 500px;
+  aspect-ratio: 1;
+  position: absolute;
+  right: 8%;
+  top: -98px;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 11px,
+    #e1c79025 11.5px,
+    transparent 12.5px
+  );
+  transform: rotate(-21deg) scaleY(0.71);
+  mask-image: linear-gradient(115deg, transparent, #0008, transparent 85%);
+  z-index: -1;
+}
+.gateTitle > div span {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: #f4e1be;
+}
+.gateTitle em {
+  font-size: 12px;
+  font-weight: 400;
+  color: #e9d9b8;
+  border: 1px solid #e1c79066;
+  padding: 2px 9px;
+  border-radius: 5px;
+}
+.gateHead h2 {
+  font: 600 clamp(23px, 2vw, 30px) / 1.45 var(--serif);
+  color: #fff;
+  margin: 9px 0 4px;
+  letter-spacing: 0.035em;
+}
+.gateHead p {
+  font-size: 14px;
+  color: #d4dfe7;
+  margin: 0;
+  line-height: 1.75;
+}
+.gateCount {
+  font-size: 13px;
+  text-align: right;
+  color: #dce7ee;
+  flex: none;
+}
+.gateCount > div:first-child {
+  font:
+    500 18px/1.25 Georgia,
+    serif;
+  letter-spacing: 0.04em;
+}
+.gateCount b {
+  font-weight: 400;
+  font-size: 41px;
+  color: white;
+}
+.gateTicks {
+  gap: 4px;
+  margin-top: 10px;
+}
+.gateTicks i {
+  background: #ffffff3b;
+  width: 12px;
+  height: 6px;
+  border-radius: 1px;
+}
+.gateTicks .pass {
+  background: #9dd6b9;
+}
+.gateTicks .reject {
+  background: #ed8370;
+}
+.gateChecks {
+  padding: 13px 20px;
+  flex-wrap: wrap;
+  gap: 13px;
+  border: 1px solid #e0dfd9;
+  background: #fffefa;
+  border-radius: 0 0 12px 12px;
+}
+.gateChecks button {
+  font-size: 14px;
+  color: #394554;
+  padding: 4px 10px;
+}
+.gateChecks button + button {
+  border-left: 1px solid #dddcd6;
+  padding-left: 20px;
+}
+.gateChecks button:last-child {
+  margin-left: auto;
+  border: none;
+  color: #a13930;
+}
+.gateChecks button:hover {
+  color: var(--red);
+}
+.gateTools,
+.gateFoot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.gateTools {
+  margin: 25px 0 10px;
+}
+.gateTools strong {
+  font: 700 19px var(--serif);
+}
+.gateTools button {
+  font-size: 13px;
+  color: #626972;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.gateTools button[aria-pressed='true'] {
+  background: #ebe8e1;
+  color: #1f2f41;
+}
+.gateRows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 19px;
+  border-top: 1px solid #deddd6;
+}
+.gateItem {
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 400;
+  color: #324051;
+  padding: 14px 8px;
+  border-bottom: 1px solid #e4e2dc;
+}
+.gateItem:hover {
+  background: #fffefa;
+}
+.gateItem span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.gateItem b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.gateItem small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #686f76;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gateItem em {
+  font-size: 13px;
+  color: #96621e;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.gatePoint {
+  background: #c29445;
+}
+.gateItem.pass em {
+  color: #28755e;
+}
+.gateItem.pass .gatePoint {
+  background: #43826d;
+}
+.gateItem.reject em,
+.gateItem.blocked em {
+  color: #b6392e;
+}
+.gateItem.reject .gatePoint,
+.gateItem.blocked .gatePoint {
+  background: #bf4136;
+}
+.gateItem svg {
+  width: 16px;
+  color: #8a949f;
+}
+.gateFoot {
+  margin: 20px 0 0;
+}
+.gateFoot > div {
+  flex-wrap: wrap;
+}
+.gateFoot p,
+.gateEmpty,
+.reviewLine {
+  font-size: 13px;
+  color: #656c74;
+}
+.gateFoot .kdBtn {
+  font-size: 14px;
+}
+.gateEmpty {
+  padding: 15px 0;
+}
+.reviewLine {
+  scroll-margin-top: 94px;
+  justify-content: space-between;
+  background: #f5eee2;
+  color: #805225;
+  padding: 12px 17px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.reviewLine b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.reviewLine.done {
+  background: #e6efe8;
+  color: #336454;
+}
+.advice {
+  padding: 16px;
+  background: #f0f4f3;
+  border-left: 3px solid #467568;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.advice p {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+.kdStack.signForm details,
+.mdl details {
+  background: #f6f5f1;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.kdStack.signForm details summary,
+.mdl details summary {
+  font-weight: 600;
+}
+.signForm details[open] summary,
+.mdl details[open] summary {
+  margin-bottom: 10px;
+}
+.signForm input[type='file'],
+.mdl input[type='file'] {
+  display: block;
+  margin: 9px 0;
+  max-width: 100%;
+}
+.signForm input::file-selector-button,
+.mdl input::file-selector-button {
+  background: #fff;
+  border: 1px solid #d6d4cf;
+  padding: 4px 9px;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.signForm .kdBtn {
+  margin: 8px 0;
+}
+.kdStack.signForm label.kdLabel,
+.mdl label.kdLabel {
+  margin: 0;
+  font-size: 14px;
+}
+.signForm .kdRow input[type='checkbox'] {
+  accent-color: var(--red);
+}
+.kdAlert button {
+  margin-left: 15px;
+  text-decoration: underline;
+}
+.evLog {
+  border-left: 2px solid #a78652;
+  padding-left: 16px;
+  overflow-wrap: anywhere;
+}
+.evLog small {
+  color: #726e68;
+}
+.evLog b {
+  display: block;
+  margin: 5px auto;
+}
+.evLog p {
+  line-height: 1.7;
+  color: #4f5e68;
+  font-size: 14px;
+}
+.mdl .kdQuote img {
+  margin: 10px 0;
+}
+.mdl .kdQuote label {
+  padding-block: 12px;
+}
+.decLog h1 {
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+.decLog h3 {
+  font: 700 18px var(--serif);
+  margin: 25px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.decLog p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #475364;
+  margin-bottom: 8px;
+}
+.decLog p:first-of-type {
+  font-size: 13px;
+  color: #9e392e;
+}
+.decLog button {
+  margin: 14px 0;
+}
+.gateAI {
+  color: #a4352d !important;
+}
+.report h2,
+.report h1,
+.choices h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1280px) {
+  .workspace main nav b {
+    font-size: 13px;
+  }
+  .workspace main nav {
+    gap: 8px;
+  }
+  .gateChecks {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .gateChecks button {
+    font-size: 13px;
+  }
+  .gateChecks button + button {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 1110px) {
+  .workspace main nav b {
+    display: none;
+  }
+  .workspace main nav small {
+    display: inline;
+  }
+  .decisionLevels {
+    gap: 10px;
+  }
+  .gateFoot .kdBtn {
+    font-size: 13px;
+  }
+  .gateTicks i {
+    width: 8px;
+  }
+  .gateChecks button {
+    padding: 2px 6px;
+  }
+  .gateItem {
+    gap: 6px;
+  }
+}
+@media (max-width: 720px) {
+  .gateHead {
+    padding: 17px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .gateHead h2 {
+    font-size: 21px;
+  }
+  .gateHead p {
+    font-size: 13px;
+  }
+  .gateTitle > div {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .gateTitle > div span {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .gateCount b {
+    font-size: 29px;
+  }
+  .gateCount {
+    font-size: 11px;
+  }
+  .gateTicks {
+    gap: 2px;
+  }
+  .gateTicks i {
+    width: 6px;
+  }
+  .gateChecks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 6px;
+    padding: 14px 8px;
+  }
+  .gateChecks button,
+  .gateChecks button + button {
+    border: 0;
+    justify-content: flex-start;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .gateChecks button:last-child {
+    margin: 0;
+  }
+  .gateRows {
+    grid-template-columns: 1fr;
+  }
+  .gateTools > div {
+    gap: 2px;
+  }
+  .gateTools strong {
+    font-size: 16px;
+  }
+  .gateTools button {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  .gateItem {
+    padding: 11px 5px;
+  }
+  .gateFoot > div {
+    gap: 7px;
+  }
+  .gateFoot .kdBtn {
+    font-size: 12px;
+    padding: 7px 9px;
+    min-height: 36px;
+  }
+  .decisionLevels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .decisionLevels button {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+  .decisionLevels span {
+    gap: 5px;
+  }
+  .gatePanel {
+    margin-top: 12px;
+  }
+  .reviewLine {
+    scroll-margin-top: 69px;
+  }
+  .workspace main nav {
+    gap: 0;
+  }
+  .workspace main nav button {
+    font-size: 13px;
+  }
+  .content > .sectionTitle:has(.gateAI) {
+    flex-wrap: wrap;
+    row-gap: 11px;
+  }
+  .content > .sectionTitle:has(.gateAI) > h2 {
+    width: 100%;
+  }
+  .content > .sectionTitle .gateAI {
+    margin-left: 0;
+  }
+  .sectionTitle .gateAI svg {
+    display: inline;
+  }
+}
+.kdQuote p,
+.advice p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

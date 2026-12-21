@@ -1,0 +1,22 @@
+node_modules/
+.tools/
+.playwright-cli/
+output/
+.DS_Store
+dist/
+dist-pages/
+sites/
+.openai/
+.wrangler/
+
+# Local secrets, deployment bindings and private project data
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.p12
+*.fyvault
+*.log

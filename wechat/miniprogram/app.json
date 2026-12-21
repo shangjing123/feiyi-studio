@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/studio/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "非遗造物局",
+    "navigationBarBackgroundColor": "#f8f7f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f7f4",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "__usePrivacyCheck__": true,
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

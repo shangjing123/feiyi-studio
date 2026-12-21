@@ -1,0 +1,149 @@
+<view class="paper phase{{phase}}" bindtouchstart="touch">
+<image wx:if="{{phase===3}}" class="wxTree {{chat.length?'dimmed':''}}" mode="aspectFit" src="/images/ink-tree.webp" webp="{{true}}" />
+<view class="bar"><view><text class="seal">造</text> 非遗造物局</view><button wx:if="{{phase}}" class="link" bindtap="lock">{{identity ? (guest?'退出演练':'锁定'):'返回展厅'}}</button><text wx:else class="tiny">器物与技艺</text></view>
+<view wx:if="{{error}}" class="warn">{{error}}</view>
+<view wx:if="{{!phase}}">
+  <view class="eyebrow">非遗手作　/　产品策划与落地</view>
+  <view class="title">把一门手艺，<view>做成<text>一件新作品。</text></view></view>
+  <view class="scrollScene"><image webp="{{true}}" mode="aspectFill" src="/images/silk-road.webp"/><view class="fade"></view></view>
+  <view class="dim">从你的工艺记录和作品出发，比选四种产品方向。看设计图、算试制成本，带着试用反馈再改一版。</view>
+  <button class="red" bindtap="auth" data-auth="login" disabled="{{busy}}">进入我的工作室　→</button>
+  <view class="row"><button bindtap="auth" data-auth="create" disabled="{{busy}}">首次创建</button><button bindtap="demo" disabled="{{busy}}">体验竹编案例</button></view>
+  <view class="heading">器物展架　<text class="tiny">12 件 · 横滑浏览</text></view>
+  <scroll-view scroll-x class="rack"><view wx:for="{{preview}}" wx:key="name" class="sample"><image webp="true" mode="aspectFill" src="{{item.path}}"/><view>{{item.name}}</view></view></scroll-view>
+  <view class="panel ink"><view class="heading">数字互动也能策划</view>把工艺拆成五帧互动脚本，逐帧看怎么上手、操作和分享。提供外包任务和人天估算。</view>
+  <button class="link" bindtap="privacy">隐私与使用范围　{{privacy?'−':'＋'}}</button>
+  <view class="panel" wx:if="{{privacy}}">由你决定是否创建本机加密工作室。工作室名用于在本机定位档案，密码只用于本机加解密。项目资料、你选择的图片、偏好、对话、评审记录和反馈仅存本机。小程序不向外部服务器发送这些内容，不读取微信头像、手机号、通讯录或位置。照片经裁切转码。只读取你选择的聊天文本文件。可拒绝取图或选择文件并手动录入文字。演练退出即清空。锁定后需重新解锁。清理缓存、删除工作室或忘记密码可能永久丢失记录。可在项目设置删除资料或工作室。仅处理有权使用的内容，勿录入身份证号、未公开秘方或无关个人信息。主动复制会将评审稿写入系统剪贴板，后续分发由你控制。</view>
+</view>
+<view wx:elif="{{phase===1}}">
+  <view class="rippleScene"><image webp="{{true}}" mode="widthFix" src="/images/ink-ripple.webp"/><view class="fade"></view></view>
+  <view class="eyebrow">个人资料　/　本机加密</view>
+  <view class="title">{{auth==='login'?'解锁工作室':'创建工作室'}}</view>
+  <view class="panel">
+    <view>工作室代号</view><input value="{{folder}}" data-field="folder" bindinput="setField" maxlength="40" placeholder="取一个便于记忆的代号"/>
+    密码<input password value="{{pass}}" data-field="pass" bindinput="setField" maxlength="120" placeholder="至少 10 位独立密码"/>
+    <input wx:if="{{auth==='create'}}" password value="{{again}}" data-field="again" bindinput="setField" maxlength="120" placeholder="再输入一次"/>
+    <view class="dim">资料仅保存在本机，不与网页版互通。请妥善保管密码，无法重置。{{auth==='create'?'继续表示同意在本机保存加密档案，可随时在项目页删除。':''}}</view>
+    <button class="red" disabled="{{busy}}" loading="{{busy}}" bindtap="unlock">{{auth==='login'?'解锁':'同意并创建'}}</button>
+    <button wx:if="{{!busy}}" class="link" bindtap="auth" data-auth="{{auth==='login'?'create':'login'}}">{{auth==='login'?'首次使用，创建工作室':'已有本机工作室，去解锁'}}</button>
+  </view>
+</view>
+<block wx:else>
+ <view class="eyebrow">{{phase===2?'02　/　新建与调整':'03　/　个人工作台'}}　·　{{identity}}</view>
+ <view wx:if="{{phase===2}}">
+  <view class="title">先认识你的手艺</view>
+  <view class="panel">
+   <picker range="{{titles}}" bindchange="pickName"><view class="spread"><text class="heading">非遗名称</text><text class="accent">名称参考　⌄</text></view></picker>
+   <input value="{{project}}" bindinput="setField" bindblur="chooseName" data-field="project" maxlength="48" placeholder="可输入未收录的项目或作品名"/>
+   <view class="heading">个人知识库 · RAG</view>
+   <view class="dim">只引用已勾选的同名资料。名称参考不会自动补入工艺。</view>
+   <view class="line" wx:for="{{sourceList}}" wx:key="id">
+    <view class="spread" data-id="{{item.id}}" bindtap="toggle"><text class="accent">{{item.checked?'●':'○'}}</text><view class="fill">{{item.title}}<view class="tiny">{{item.craft}} · {{item.access}}</view></view><image class="thumb" wx:if="{{item.src}}" src="{{item.src}}" mode="aspectFill"/></view>
+    <view class="row"><button class="link" bindtap="openNote" data-id="{{item.id}}">调整资料</button><button class="link" bindtap="drop" data-id="{{item.id}}">移除</button></view>
+   </view>
+   <button wx:if="{{!newDoc}}" bindtap="openNote">＋　工艺记录或手作样本</button>
+   <view wx:else class="line">
+    <textarea auto-height maxlength="12000" value="{{docText}}" bindinput="setField" data-field="docText" placeholder="粘贴已脱敏的报告正文，或直接填写下方工艺卡"/>
+    <button bindtap="attachText" wx:if="{{!guest}}">从聊天文件导入 TXT / MD</button>
+    <button bindtap="parse" wx:if="{{docText}}">从正文提取，逐项核对</button>
+    <input value="{{docTitle}}" bindinput="setField" data-field="docTitle" maxlength="80" placeholder="来源标题或作品名"/>
+    <input value="{{materials}}" bindinput="setField" data-field="materials" maxlength="120" placeholder="材料，如毛竹、棉线"/>
+    <input value="{{steps}}" bindinput="setField" data-field="steps" maxlength="200" placeholder="工序，如劈篾、交织、锁边"/>
+    <input value="{{motifs}}" bindinput="setField" data-field="motifs" maxlength="100" placeholder="纹样或特征，如六角眼"/>
+    <input value="{{limits}}" bindinput="setField" data-field="limits" maxlength="160" placeholder="禁忌与工艺限制（选填）"/>
+    <image wx:if="{{photo}}" class="photo" src="{{photo}}" mode="aspectFit"/>
+    <view class="row" wx:if="{{!guest}}"><button bindtap="addImage">{{photo?'更换作品':'＋　选取作品照片'}}</button><button wx:if="{{photo}}" bindtap="removeImage">移除图片</button></view>
+    <view class="spread tiny"><switch color="#ae382f" checked="{{rights}}" bindchange="grant"/>我已核实这份资料与图片的产品开发授权和对外交付许可</view>
+    <button class="dark" bindtap="storeDoc">{{rights?'保存为许可资料':'保存为内部资料'}}</button>
+    <button class="link" bindtap="closeNote">取消编辑</button>
+   </view>
+   <view class="warn" wx:if="{{missing}}">还需补充　{{missing}}</view>
+   <view class="dim" wx:else>{{summary}}</view>
+  </view>
+  <view class="panel"><view class="heading">想做什么？</view>
+   <view class="row"><button wx:for="{{modeNames}}" wx:key="*this" data-i="{{index}}" bindtap="mode" class="chip {{dir===index?'dark':''}}">{{item}}</button></view>
+   <textarea value="{{input}}" bindinput="setField" data-field="input" maxlength="300" placeholder="例如，想做一盏能放在床头的小灯"/>
+   <input value="{{pref}}" bindinput="setField" data-field="pref" maxlength="140" placeholder="你的偏好，如喜欢留白、小批量"/>
+  </view>
+  <button class="red" bindtap="workspace">进入我的工作台　→</button>
+  <button class="link" bindtap="erase" wx:if="{{!guest}}">撤回保存授权并删除本机工作室</button>
+ </view>
+ <view class="chatScene" wx:elif="{{phase===3}}">
+  <view class="title">{{project}}</view>
+  <view class="panel">
+   <view class="spread"><text class="heading">RAG 知识库 · {{evidence.length}} 份</text><text class="accent" bindtap="setup">调整</text></view>
+   <view class="dim">{{summary}}</view><button bindtap="citations" class="link">{{newDoc?'收起':'查看'}}引用段落</button>
+   <view wx:if="{{newDoc}}"><view wx:for="{{evidence}}" wx:key="id" class="line"><view>{{item.name}}</view><text class="tiny" selectable>{{item.notes}}</text></view></view>
+   <view class="line"><view class="spread"><text class="heading">我的偏好</text><text class="accent" bindtap="prefs">{{editor?'收起':'调整'}}</text></view>
+    <view wx:if="{{editor}}"><input value="{{pref}}" bindinput="setField" data-field="pref" maxlength="140"/><button bindtap="updatePref">保存偏好</button></view>
+    <view class="dim" wx:else>{{modeNames[dir]}}　·　{{pref||'未另设偏好'}}</view></view>
+   <view class="line"><view class="spread"><text class="heading">手作样本</text><text class="accent" bindtap="setup">管理</text></view>
+    <block wx:for="{{sourceList}}" wx:key="id"><view wx:if="{{item.checked}}" class="spread"><image class="thumb" wx:if="{{item.src}}" src="{{item.src}}" mode="aspectFit"/><text class="fill">{{item.title}}</text></view></block>
+   </view>
+  </view>
+  <view class="dim">工艺事实只查上方资料。造型、成本与工期为本机规则推演，需经试样确认。</view>
+  <view wx:for="{{chat}}" wx:key="index"><view class="bubble">{{item.text}}</view><view class="panel wxReply"><text user-select="{{true}}">{{item.answer}}</text></view></view>
+  <view class="panel"><view class="row"><button class="chip" data-question="工序与材料" bindtap="ask">查工序与材料</button><button class="chip" data-question="限制" bindtap="ask">查工艺限制</button></view>
+  <textarea cursor-spacing="32" adjust-position="{{true}}" value="{{idea}}" bindinput="setField" data-field="idea" maxlength="300" placeholder="问问资料，或说「我想做一套礼品」"/>
+  <view class="row"><button bindtap="ask">发送</button><button class="red" bindtap="fromPrompt">生成 4 款方案</button></view></view>
+ </view>
+ <view wx:elif="{{phase===4}}">
+  <view class="title">四种造物方向</view>
+  <view class="row"><button bindtap="desk">回到对话</button><button bindtap="again">换一组</button></view>
+  <view class="panel" wx:for="{{cards}}" wx:key="i">
+   <view class="eyebrow">0{{index+1}}　/　{{item.kind}}　·　{{item.cost}}</view>
+   <image src="{{item.image}}" class="drawing" mode="aspectFit"/>
+   <view class="heading">{{item.name}}</view><view>{{item.sell}}</view><view class="dim">{{item.link}}</view>
+   <view class="line">适合　{{item.target}}</view><view class="tiny">依据　{{item.ref}}</view>
+   <button class="dark" data-i="{{item.i}}" bindtap="select">选定并查看落地全案　→</button>
+  </view>
+ </view>
+ <view wx:elif="{{phase===5}}">
+  <view class="row"><button bindtap="desk">回到对话</button><button bindtap="generate">重新比选</button></view>
+  <view class="title">{{cards[selected].name}}</view>
+  <view class="panel ink">{{audit.version}}　·　{{audit.label}}<view>预算估算 ¥{{cost}}　/　周期约 {{days}} 天</view><view>{{tip}}</view></view>
+  <scroll-view scroll-x class="rack"><view wx:for="{{frames}}" wx:key="index" class="frame"><image src="{{item}}" class="drawing" mode="aspectFit"/><view>设计示意　{{index+1}} / {{frames.length}}</view></view></scroll-view>
+  <view class="panel" wx:for="{{sections}}" wx:key="name"><view class="heading">{{item.name}}</view><view class="line" wx:for="{{item.rows}}" wx:key="index">{{item}}</view></view>
+  <view class="panel"><view class="heading">试用反馈与再生产</view>
+   <view class="line" wx:for="{{feedback}}" wx:key="index">{{item}}</view>
+   <block wx:if="{{!guest}}"><view class="line" wx:for="{{metrics}}" wx:key="title">
+    <view class="spread">{{item.title}} · {{item.target}}<text class="accent">{{item.label}}</text></view>
+    <view class="row"><input type="number" maxlength="8" placeholder="{{item.n}}" value="{{counts[index*2]}}" bindinput="metric" data-i="{{index*2}}"/><input type="number" maxlength="8" placeholder="{{item.d}}" value="{{counts[index*2+1]}}" bindinput="metric" data-i="{{index*2+1}}"/></view>
+   </view><button bindtap="submitMetrics">登记真实测款数据</button></block>
+   <view class="heading">选择一项市场反馈</view>
+   <button wx:for="{{issues}}" wx:key="index" data-i="{{index}}" bindtap="issue" class="choice {{which===index?'dark':''}}">{{item}}</button>
+   <view wx:if="{{changes.length}}" class="line"><view class="heading">V2.0 改良再生产执行单</view><view wx:for="{{changes}}" wx:key="index" class="line">{{item}}</view></view>
+  </view>
+  <view class="panel">
+   <view class="heading">责任人与决策　{{audit.count}} / {{items.length}}</view>
+   <view class="dim">这里只登记责任人已经作出的决定，不会代签、下单、付款或发布。变更方案后须重新复核。</view>
+   <view class="line" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="editDecision"><view class="spread">{{item.title}}<text class="accent">{{item.state}}　›</text></view><view class="dim">{{item.role}} · {{item.hint}}</view></view>
+   <block wx:if="{{!guest}}"><button bindtap="editDecision" data-id="sampleDecision" disabled="{{!audit.sampleOK}}">登记试制决定</button><button bindtap="editDecision" data-id="finalDecision" disabled="{{!audit.ready}}">登记投产或上线决定</button></block>
+   <view wx:for="{{decisions}}" wx:key="index" class="tiny">{{item}}</view>
+  </view>
+  <view class="warn" wx:if="{{info}}">{{info}}</view>
+  <view class="panel" wx:else><view class="heading">对外评审稿</view>
+  <view class="dim">原始需求与私人依据不默认导出。请复核所有文字。图片不随剪贴板发送。</view>
+  <textarea value="{{publicBrief}}" data-field="publicBrief" bindinput="setField" placeholder="可选填允许对外披露的需求" maxlength="300"/>
+  <button bindtap="preview">预览脱敏文字</button>
+  <view wx:if="{{copyReady}}"><text class="tiny">{{shareText}}</text><button class="red" bindtap="copy">复制评审稿</button></view>
+  </view>
+ </view>
+</block>
+<view wx:if="{{deciding}}" class="mask"><scroll-view scroll-y class="sheet"><view class="heading">{{heading}}</view><view class="dim">{{tipText}}</view>
+ <input bindinput="setField" data-field="contact" maxlength="60" placeholder="责任人或内部代号"/>
+ <input bindinput="setField" data-field="basis" maxlength="200" placeholder="依据，如已核对的试样记录单号"/>
+ <textarea bindinput="setField" data-field="comment" maxlength="240" placeholder="复核结论与意见"/>
+ <view class="row"><button wx:if="{{deciding!=='sampleDecision' && deciding!=='finalDecision'}}" bindtap="commitDecision" data-action="reject">不通过</button><button class="dark" bindtap="commitDecision" data-action="pass">已核准</button></view>
+ <view class="row"><button class="link" bindtap="commitDecision" data-action="clear">撤销记录</button><button class="link" bindtap="dismiss">返回</button></view>
+</scroll-view></view>
+<view class="footer">
+  <view>非遗造物局　·　本机工作室</view>
+  <button class="link" bindtap="platformPrivacy">小程序隐私保护指引</button>
+  <view wx:if="{{release.provider}}">{{release.provider}}　<text user-select="{{true}}">{{release.contact}}</text></view>
+  <view wx:if="{{release.registration}}">
+    <text user-select="{{true}}">{{release.registration}}</text>
+    <button class="link" bindtap="copyRegistry">复制工信部备案查询网址</button>
+  </view>
+</view>
+</view>

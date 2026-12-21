@@ -1,0 +1,20 @@
+page{background:#f8f7f4;color:#1c3041;font:28rpx/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+view,button,input,textarea,scroll-view{box-sizing:border-box;word-break:break-all}
+button,button[type=default]{display:block;margin:24rpx 0 0;padding:20rpx 16rpx;background:#f6f4ee;color:#1e3242;border:1rpx solid #d8d5cd;font-size:28rpx;font-weight:500;border-radius:14rpx;width:100%;line-height:1.5}
+button::after{border:none}button.button-hover{opacity:.65}button[disabled]{opacity:.52}
+button.red,button.dark{color:#fff;background:#b53d33;border:0}
+button.dark{background:#1b3446}
+button.link{color:#8a4034;background:none;border:0;padding:16rpx 8rpx;font-size:26rpx;margin:0;width:auto}
+input,textarea{display:block;border:1rpx solid #dedbd2;background:#fcfbf8;width:100%;min-height:84rpx;height:84rpx;margin:18rpx 0 24rpx;border-radius:12rpx;padding:16rpx 20rpx;font-size:28rpx}
+textarea{height:154rpx;line-height:1.5}
+.row,.spread,.bar{display:flex;gap:16rpx;align-items:center;justify-content:space-between}
+.row>button,.row>input{flex:1;min-width:0}
+.fill{flex:1}
+.tiny,.dim,.footer{font-size:24rpx;line-height:1.75;color:#6b716e}
+.dim{font-size:26rpx;margin:10rpx 0 18rpx}
+.accent,.eyebrow{color:#ac3d32;font-size:26rpx}
+.heading,.title,.bar{font-family:STSong,"Songti SC",serif;font-weight:600}
+.heading{font-size:34rpx;margin:12rpx 0}
+.title{font-size:54rpx;letter-spacing:2rpx;line-height:1.36;margin:22rpx 0}
+.eyebrow{letter-spacing:1rpx;margin-top:30rpx}
+.footer{padding:56rpx 0 24rpx;text-align:center;letter-spacing:4rpx}

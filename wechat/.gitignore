@@ -1,0 +1,9 @@
+node_modules/
+project.private.config.json
+*.key
+*.pem
+.env*
+.DS_Store
+
+
+project.config.json

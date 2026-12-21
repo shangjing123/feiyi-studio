@@ -1,0 +1,863 @@
+/* The rail and header stay still when the conversation or report scrolls. */
+.s7head.studioHead {
+  --rail: 74px;
+  padding: 0 28px 0 0;
+  gap: 20px;
+  border: 0;
+  background: #faf9f5;
+  color: #344741;
+}
+.studioHead .brand {
+  font-size: 20px;
+  gap: 10px;
+  font-weight: 700;
+  color: #1f342f;
+}
+.studioHead .brand svg {
+  width: 32px;
+  height: 32px;
+}
+.studioHead .foldTrigger {
+  width: var(--rail);
+  height: 100%;
+  background: #f1f1eb;
+  border-right: 1px solid #e5e5dd;
+  flex: none;
+}
+.studioHead .foldTrigger svg {
+  width: 22px;
+  height: 22px;
+}
+.studioHead .whichProject {
+  padding: 4px 3px 4px 19px;
+  border-left: 1px solid #dbdcd4;
+  min-width: 0;
+  max-width: 39%;
+  font-size: 14px;
+}
+.studioHead .whichProject b {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studioHead .whichProject svg {
+  width: 14px;
+}
+.s7head.studioHead > div:last-child {
+  gap: 20px;
+  flex: none;
+  font-size: 13px;
+}
+.studioHead > div:last-child button {
+  height: 42px;
+}
+.studioMain {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  max-width: 100%;
+  --rail: 74px;
+  color: #273a34;
+}
+.studioMain .foldRail {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  width: var(--rail);
+  background: #f1f1eb;
+  border-right: 1px solid #e5e5dd;
+  padding: 14px 0 20px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.foldRail button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  border-radius: 13px;
+  line-height: 1.4;
+  min-height: 53px;
+  width: 50px;
+  color: #53635c;
+  letter-spacing: 0.07em;
+}
+.foldRail button .lucide {
+  width: 19px;
+  height: 19px;
+}
+.foldRail i {
+  width: 25px;
+  border-top: 1px solid #d8dad0;
+  margin: 4px 0;
+}
+.foldRail button.picked {
+  color: #a6392e;
+  background: #f1e3db;
+}
+.foldRail button:hover,
+.studioHead .foldTrigger:hover {
+  color: #99362d;
+  background: #e9e9df;
+}
+.foldRail button.railResume {
+  color: #a6382a;
+}
+dialog.projectFold {
+  inset: 0 auto 0 0;
+  width: min(338px, 90vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  background: #faf9f5;
+  border: 0;
+  border-radius: 0;
+  color: #233b35;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  box-shadow: 16px 0 55px #28312812;
+}
+.projectFold[open] {
+  animation: slidePaper 0.21s ease-out;
+}
+@keyframes slidePaper {
+  from {
+    transform: translateX(-98%);
+  }
+}
+.projectFold::backdrop {
+  background: #14282238;
+  backdrop-filter: blur(1.5px);
+}
+.projectFold .foldPaper {
+  min-height: 100%;
+  padding: max(16px, env(safe-area-inset-top)) 19px
+    max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.foldTitle,
+.foldProject,
+.foldGroup button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+}
+.foldTitle {
+  justify-content: space-between;
+  padding: 0 4px 15px 10px;
+  letter-spacing: 0.08em;
+  font: 600 20px var(--serif);
+}
+.foldTitle button {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+.foldTitle svg {
+  width: 21px;
+  height: 21px;
+}
+.foldProject {
+  gap: 6px;
+  background: #edece4;
+  color: #50625b;
+  width: 100%;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 12px;
+}
+.foldProject span {
+  font: 600 17px var(--serif);
+  margin-right: auto;
+  color: #223932;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.foldGroup {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0;
+}
+.foldGroup button {
+  padding: 10px 13px;
+  width: 100%;
+  text-align: left;
+  min-width: 0;
+  border-radius: 10px;
+  line-height: 1.6;
+  min-height: 44px;
+}
+.foldGroup button > svg:first-child {
+  width: 19px;
+  height: 19px;
+  color: #4e655c;
+}
+.foldGroup button span {
+  flex: 1;
+  min-width: 0;
+}
+.foldGroup button small {
+  display: block;
+  font-size: 12px;
+  color: #69746e;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.foldGroup button em {
+  font-style: normal;
+  font-size: 12px;
+  color: #69746e;
+}
+.foldGroup button img {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  object-fit: contain;
+}
+.foldGroup button > .lucide-chevron-right {
+  color: #869488;
+  width: 15px;
+}
+.foldGroup button:hover,
+.foldTitle button:hover,
+.foldGroup .now {
+  background: #efeee5;
+  color: #9d3228;
+}
+.foldLabel {
+  margin: 1px 10px 0;
+  border-top: 1px solid #e6e3d9;
+  padding-top: 19px;
+  color: #78786e;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+}
+.foldGroup.journey {
+  margin: 6px 0 24px;
+}
+.foldGroup .now > svg:first-child {
+  color: #a33223;
+}
+.foldSelected {
+  margin: 8px 10px 0;
+  font-size: 12px;
+  color: #637268;
+  overflow-wrap: anywhere;
+}
+.foldTail {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #e2e4d8;
+}
+.quietDesk.inkDesk {
+  min-width: 0;
+  flex: 1;
+  background: #faf9f5;
+  container: inkPage / inline-size;
+}
+.quietDesk .deskBody,
+.inkDesk.quietDesk .d7foot {
+  width: min(88%, 810px);
+}
+.quietDesk.emptyDesk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+.quietDesk.emptyDesk .deskScroll,
+.quietDesk.emptyDesk .treeWash {
+  display: none;
+}
+.quietDesk.emptyDesk .d7foot {
+  margin: auto;
+  padding: 0 0 clamp(42px, 13dvh, 144px);
+}
+.welcomeInk {
+  text-align: center;
+  margin: 0 0 26px;
+}
+.inkSprout {
+  width: clamp(172px, 27vh, 276px);
+  aspect-ratio: 1.12;
+  position: relative;
+  margin: 0 auto 8px;
+}
+.inkSprout:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./assets/ink-tree.webp') 50% 25% /100% auto no-repeat;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 5% 81%, transparent 99%),
+    linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  opacity: 0.84;
+  filter: contrast(1.18);
+}
+.inkSprout i {
+  position: absolute;
+  top: 31%;
+  right: 6%;
+  border: 1px solid #b73b2e;
+  box-shadow: inset 0 0 0 1px #fff6e6;
+  background: #ac372c;
+  color: #fff4dc;
+  border-radius: 3px;
+  font: 600 13px/21px var(--serif);
+  width: 19px;
+  transform: rotate(5deg);
+}
+.welcomeInk h1 {
+  font: 600 clamp(27px, 3vw, 40px) / 1.45 var(--serif);
+  color: #233b35;
+  letter-spacing: 0.045em;
+  margin: 4px auto 9px;
+  text-wrap: balance;
+}
+.sourceNote {
+  font-size: 13px;
+  color: #637269;
+  letter-spacing: 0.025em;
+  gap: 6px;
+  min-height: 32px;
+}
+.sourceNote .lucide {
+  width: 15px;
+  height: 15px;
+}
+.sourceNote span {
+  width: 3px;
+  height: 3px;
+  background: #a69a83;
+  border-radius: 50%;
+  margin: 0 4px;
+}
+.quietDesk.inkDesk .d7composer {
+  background: #fffffd;
+  border: 1px solid #d9dcd2;
+  border-radius: 23px;
+  padding: 20px 21px 16px;
+  box-shadow:
+    0 7px 35px #394c3808,
+    0 2px 6px #20352904;
+}
+.quietDesk.inkDesk .d7composer:focus-within {
+  border-color: #97a89c;
+  box-shadow: 0 4px 24px #4759450f;
+}
+.quietDesk.inkDesk .d7composer textarea {
+  height: clamp(60px, 8dvh, 92px);
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 1.65;
+  outline: 0;
+  color: #223932;
+}
+.quietDesk.inkDesk.hasMessages .d7composer textarea {
+  height: 54px;
+}
+.quietDesk.inkDesk .d7composer > div {
+  gap: 9px;
+}
+.quietDesk.inkDesk .addClip {
+  height: 38px;
+  width: 38px;
+  border: 1px solid #e2e5df;
+  color: #5d7067;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.addClip .lucide {
+  height: 18px;
+  width: 18px;
+}
+.quietDesk .d7composer .astraSelect {
+  background: transparent;
+  color: #56675f;
+  border: 0;
+  margin: 0 2px 0 auto;
+  min-height: 39px;
+  letter-spacing: 0.02em;
+}
+.quietDesk .d7composer button:not(.d7send):hover {
+  background: #f4f4ef;
+  color: #942f23;
+}
+.quietDesk .d7send {
+  height: 42px;
+  width: 42px;
+  background: #a7372b;
+  color: #fff;
+  flex-shrink: 0;
+}
+.quietDesk .d7send .lucide {
+  width: 21px;
+  height: 21px;
+}
+.quietDesk .d7send:disabled {
+  opacity: 1;
+  background: #dfe4dd;
+  color: #67776f;
+}
+.quietDesk .d7send:hover:not(:disabled) {
+  background: #88261f;
+}
+.miniGenerate {
+  font-size: 13px;
+  color: #9d3729;
+  padding: 6px 8px;
+  border-radius: 15px;
+}
+.suggestions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.suggestions button {
+  border-radius: 40px;
+  padding: 9px 16px;
+  font-size: 14px;
+  color: #465b51;
+  background: #fffefa9e;
+  border: 1px solid #dfe1d8;
+  min-height: 41px;
+}
+.suggestions .ideaShortcut {
+  color: #a43526;
+  border-color: #dfc7bd;
+  background: #fff9f4;
+}
+.suggestions button:hover {
+  border-color: #bda08c;
+  background: #fffaf5;
+  color: #983426;
+}
+.quietDesk.hasMessages .treeWash {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%);
+  height: min(95%, 172cqw);
+  max-width: 100%;
+  opacity: 0.12;
+}
+.inkDesk.quietDesk .d7foot {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  padding-top: 12px;
+}
+.inkDesk.quietDesk .d7foot .resumeSlip {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  gap: 10px;
+  font-size: 13px;
+  border: 1px solid #d5dfd3;
+  border-radius: 9px;
+  padding: 8px 14px;
+  overflow-wrap: anywhere;
+  background: #f2f6ef;
+  color: #395d50;
+  text-align: left;
+}
+.resumeSlip span {
+  display: flex;
+  align-items: center;
+  color: #993528;
+  flex: none;
+  font-size: 12px;
+  gap: 2px;
+}
+.inkDesk.emptyDesk.quietDesk .d7foot {
+  padding-bottom: clamp(34px, 12vh, 134px);
+}
+.quietDesk.hasMessages .deskBody {
+  padding-top: 12px;
+}
+.quietDesk .d7msg p {
+  box-shadow: 0 3px 12px #40433203;
+}
+
+.outputSurface {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #fffefa;
+  border: 1px solid #e3e3d9;
+  border-radius: 18px 0 0 0;
+  overflow: hidden;
+  container: sheet / inline-size;
+}
+.outputSurface[hidden] {
+  display: none;
+}
+.outputScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-top: 12px;
+}
+.sheetBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 7px 19px;
+  background: #f6f6ef;
+  border-bottom: 1px solid #e2e3da;
+  font-size: 13px;
+}
+.sheetBar button {
+  min-height: 36px;
+  padding: 0 6px;
+}
+.sheetSpacer {
+  flex: 1;
+}
+.sheetBar .sheetName {
+  font-size: 15px;
+  font-weight: 550;
+  gap: 10px;
+}
+.sheetBar .sheetDismiss {
+  border-radius: 9px;
+  background: #fffefa;
+  border: 1px solid #deded4;
+  padding: 0 10px;
+}
+.sheetName .lucide-chevron-right {
+  width: 14px;
+  transform: rotate(90deg);
+}
+.outputScroll .content {
+  padding: 19px clamp(15px, 2.1vw, 35px) 85px;
+}
+.outputScroll .sectionTitle {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.outputScroll .sectionTitle > h2 {
+  font-size: 20px;
+  flex: 1;
+  min-width: 170px;
+}
+.withOutput .quietDesk {
+  flex: 0 0 clamp(367px, 30vw, 530px);
+}
+.focusOutput .quietDesk {
+  display: none;
+}
+.focusOutput .outputSurface {
+  border-radius: 0;
+}
+@container sheet (max-width:1060px) {
+  .outputScroll .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .outputScroll .actions,
+  .outputScroll .reportLine,
+  .outputScroll .gateChecks,
+  .outputScroll .gateTools {
+    flex-wrap: wrap;
+  }
+  .outputScroll .reportLine h1 {
+    font-size: 26px;
+  }
+  .outputScroll .reportLine span {
+    font-size: 13px;
+  }
+  .outputScroll .reportLine > div {
+    flex-wrap: wrap;
+  }
+  .outputScroll .content {
+    padding-inline: 18px;
+  }
+}
+@container sheet (max-width:620px) {
+  .outputScroll .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheetBar {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  .sheetBar .sheetName {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .outputScroll .content {
+    padding: 12px 12px 58px;
+  }
+  .outputScroll .sectionTitle > h2 {
+    flex-basis: 100%;
+    font-size: 18px;
+  }
+}
+@media (max-width: 1160px) {
+  .withOutput .quietDesk,
+  .sheetBar .sheetExpand {
+    display: none;
+  }
+  .outputSurface {
+    border-radius: 0;
+  }
+}
+@container inkPage (max-width:675px) {
+  .quietDesk.inkDesk .d7foot,
+  .quietDesk .deskBody {
+    width: 91%;
+  }
+  .welcomeInk {
+    margin-bottom: 20px;
+  }
+  .inkSprout {
+    width: min(54cqw, 218px);
+  }
+  .welcomeInk h1 {
+    font-size: clamp(22px, 6.2cqw, 30px);
+    margin-bottom: 3px;
+    letter-spacing: 0.012em;
+  }
+  .sourceNote {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .quietDesk.inkDesk .d7composer {
+    padding: 14px 13px 12px;
+    border-radius: 19px;
+  }
+  .quietDesk.inkDesk .d7composer textarea {
+    font-size: 16px;
+    height: 74px;
+  }
+  .quietDesk.inkDesk .d7composer .astraSelect {
+    font-size: 12px;
+    padding: 5px;
+    gap: 4px;
+  }
+  .quietDesk.inkDesk .d7composer > div {
+    gap: 5px;
+  }
+  .miniGenerate {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .quietDesk.inkDesk .addClip {
+    height: 34px;
+    width: 34px;
+  }
+  .quietDesk.inkDesk .d7send {
+    height: 39px;
+    width: 39px;
+  }
+  .suggestions {
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+  }
+  .suggestions button {
+    padding: 7px 11px;
+    font-size: 12px;
+    gap: 5px;
+    min-height: 38px;
+  }
+  .suggestions button svg {
+    width: 15px;
+    height: 15px;
+  }
+  .quietDesk.inkDesk .d7foot > small {
+    font-size: 11px;
+  }
+  .quietDesk.inkDesk .d7msg p {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .emptyDesk .resumeSlip {
+    font-size: 12px;
+  }
+}
+@container inkPage (max-width:420px) {
+  .suggestions button:not(:first-child) .lucide {
+    display: none;
+  }
+  .suggestions button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .quietDesk.inkDesk .miniGenerate .lucide {
+    display: none;
+  }
+  .quietDesk.inkDesk .d7composer .astraSelect.enabled svg:first-child {
+    display: none;
+  }
+}
+@container inkPage (max-width:365px) {
+  .suggestions button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+  .suggestions {
+    gap: 4px;
+  }
+  .suggestions .lucide,
+  .quietDesk.inkDesk .d7composer .astraSelect svg:first-child {
+    display: none;
+  }
+  .quietDesk.inkDesk .d7composer .astraSelect.enabled {
+    font-size: 0;
+  }
+  .quietDesk.inkDesk .d7composer .astraSelect.enabled svg:first-child {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .s7head.studioHead {
+    gap: 10px;
+    padding: 0 13px 0 6px;
+    --rail: 44px;
+  }
+  .studioHead .brand {
+    font-size: 17px;
+    gap: 7px;
+    letter-spacing: 1px;
+  }
+  .studioHead .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .studioHead .foldTrigger {
+    background: none;
+    border: 0;
+  }
+  .studioHead .whichProject {
+    font-size: 12px;
+    padding: 3px 0 3px 10px;
+    gap: 2px;
+    flex: 1;
+    justify-content: flex-start;
+  }
+  .s7head.studioHead > div:last-child {
+    gap: 6px;
+  }
+  .s7head.studioHead > div:last-child button {
+    min-width: 32px;
+  }
+  .s7head.studioHead > div:last-child span,
+  .studioMain .foldRail {
+    display: none;
+  }
+  .quietDesk.inkDesk.emptyDesk .d7foot {
+    padding-bottom: max(12vh, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 510px) {
+  .studioHead .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .studioHead .whichProject {
+    font: 600 16px var(--serif);
+    max-width: 50%;
+    border: 0;
+    padding-left: 0;
+    gap: 4px;
+  }
+}
+@media (max-height: 735px) {
+  .inkSprout {
+    width: min(188px, 26vh);
+  }
+  .quietDesk.inkDesk.emptyDesk .d7foot {
+    padding-bottom: 8vh;
+  }
+  .welcomeInk {
+    margin-bottom: 13px;
+  }
+  .suggestions {
+    margin-top: 13px;
+  }
+  .foldRail button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 550px) {
+  .foldRail button {
+    min-height: 37px;
+  }
+  .foldRail span {
+    display: none;
+  }
+  .welcomeInk .inkSprout,
+  .welcomeInk .sourceNote {
+    display: none;
+  }
+  .welcomeInk h1 {
+    font-size: 22px;
+  }
+  .quietDesk.inkDesk .d7composer {
+    display: block;
+    padding: 10px 12px;
+  }
+  .quietDesk.inkDesk .d7composer textarea,
+  .quietDesk.inkDesk.hasMessages .d7composer textarea {
+    height: 39px;
+  }
+  .quietDesk.inkDesk .d7composer .astraSelect {
+    font-size: 12px;
+  }
+  .quietDesk.inkDesk.emptyDesk .d7foot {
+    padding-bottom: 12px;
+  }
+}
+.inkDesk.quietDesk.keyboardOpen .welcomeInk,
+.inkDesk.quietDesk.keyboardOpen .suggestions,
+.inkDesk.quietDesk.keyboardOpen .resumeSlip,
+.inkDesk.quietDesk.keyboardOpen .d7foot > small {
+  display: none;
+}
+.inkDesk.quietDesk.keyboardOpen .d7composer {
+  display: block;
+  padding: 9px 12px;
+}
+.inkDesk.quietDesk.keyboardOpen .d7composer textarea {
+  height: 45px;
+}
+.inkDesk.quietDesk.keyboardOpen .d7foot {
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectFold[open] {
+    animation: none;
+  }
+}
+.quietDesk.inkDesk .d7foot > .bambooPreview {
+  display: block;
+  font-size: 12px;
+  color: #72796f;
+  margin-top: 20px;
+}
+.bambooPreview a {
+  color: #536b5d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-height: 500px) {
+  .quietDesk.inkDesk .d7foot > .bambooPreview {
+    display: none;
+  }
+}

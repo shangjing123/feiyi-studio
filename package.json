@@ -1,0 +1,31 @@
+{
+  "name": "feiyi-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node build-studio.mjs",
+    "build:pages": "node build-pages.mjs",
+    "build:site": "vite build --mode site",
+    "build:offline": "vite build --mode offline",
+    "test": "node --test smoke.test.js"
+  },
+  "dependencies": {
+    "@wllama/wllama": "2.3.7",
+    "esbuild": "0.25.12",
+    "fflate": "^0.8.2",
+    "htmlparser2": "10.0.0",
+    "lucide-react": "^0.511.0",
+    "pdfjs-dist": "5.4.624",
+    "qrcode-generator": "1.4.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.11",
+    "tailwindcss": "4.1.11",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}

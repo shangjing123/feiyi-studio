@@ -1,0 +1,800 @@
+.accessPage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(520px, 0.9fr);
+  height: 100dvh;
+  overflow: auto;
+  background: #faf9f6;
+}
+.accessScene {
+  background:
+    linear-gradient(20deg, #091d2ce5 2%, #0b263657 46%, transparent 76%),
+    linear-gradient(107deg, #0a1f2bbe, transparent 74%),
+    url('./assets/jing.webp') 72% 50% / cover;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(36px, 4vw, 72px);
+  height: 100dvh;
+  color: #fffcf0;
+}
+.accessScene:after {
+  content: '';
+  position: absolute;
+  inset: 19px;
+  border: 1px solid #f8dfad47;
+  pointer-events: none;
+  z-index: -1;
+}
+.accessScene .brand {
+  color: white;
+}
+.accessStory {
+  margin-top: auto;
+  margin-bottom: clamp(64px, 12vh, 140px);
+  text-shadow: 0 2px 22px #09152566;
+}
+.accessStory > div {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #eddcb9;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.accessStory > div:before {
+  content: '';
+  height: 1px;
+  background: #e0c493;
+  width: 38px;
+}
+.accessStory h1 {
+  margin: 24px 0 20px;
+  font-size: clamp(42px, 4.2vw, 74px);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.accessStory p {
+  font-size: 16px;
+  line-height: 1.95;
+  letter-spacing: 0.13em;
+  color: #fbf7ebdc;
+}
+.accessCaption,
+.accessInfo,
+.accessTag,
+.accessLine,
+.kdRow,
+.kdTabs,
+.kdBar,
+.kdDemo,
+.kdSide,
+.kdSide b,
+.kdLabel span,
+.kdQuote b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.accessCaption {
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #fdedcf;
+}
+.accessCaption a {
+  color: white;
+  border: 1px solid #ffffff78;
+  border-radius: 30px;
+  padding: 9px 15px;
+  background: #1225392e;
+}
+.accessCaption a:hover {
+  background: #192e42;
+}
+.accessRight {
+  display: flex;
+  padding: 38px;
+  align-items: center;
+  justify-content: center;
+}
+.accessCard {
+  width: 100%;
+  max-width: 388px;
+}
+.accessTag {
+  color: #a83630;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+.accessTag svg {
+  width: 21px;
+  height: 21px;
+}
+.accessCard h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 12px 0 8px;
+}
+.accessCard p,
+.kdNote,
+.kdPriv p {
+  color: #6f7580;
+  font-size: 13px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.accessCard form,
+.kdStack,
+.kdLabel,
+.accessCard label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+.accessCard form {
+  margin: 18px 0 12px;
+}
+.accessCard label,
+.kdLabel {
+  gap: 7px;
+  color: #334053;
+  font-size: 13px;
+  font-weight: 500;
+}
+.accessCard input,
+.kdLibrary input:not([type='checkbox']),
+.kdStack .kdLabel input,
+.kdLabel textarea,
+.kdLabel select {
+  margin: 0;
+  outline: none;
+  background: #fff;
+  min-width: 0;
+  border: 1px solid #deddd7;
+  border-radius: 8px;
+  padding: 10px 13px;
+  color: #1e293b;
+  font: 400 14px/1.6 inherit;
+  line-height: 1.6;
+  min-height: 41px;
+  width: 100%;
+  font-weight: 400;
+}
+.accessCard input {
+  padding: 12px 15px;
+  font-size: 14px;
+  height: 46px;
+}
+.accessCard input:focus,
+.kdLibrary input:focus,
+.kdStack .kdLabel input:focus,
+.kdLabel textarea:focus,
+.kdLabel select:focus {
+  border-color: #a2745b;
+  box-shadow: 0 0 0 3px #c69d731c;
+}
+.kdStack input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--red);
+}
+.kdLibrary input[type='number'] {
+  width: 90px;
+}
+.kdStack label,
+.kdStack summary {
+  cursor: pointer;
+}
+.kdBtn {
+  border: 1px solid #d9d9d4;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-weight: 500;
+  font-size: 13px;
+  background: #fff;
+  white-space: nowrap;
+  color: #233349;
+  min-height: 39px;
+}
+.kdBtn:hover:not(:disabled) {
+  border-color: #a8a094;
+  background: #f9f5ec;
+  color: #9d3028;
+}
+.kdBtn.fill,
+.kdBtn.fill:focus {
+  background: #213246;
+  color: white;
+  border-color: #213246;
+}
+.kdBtn.fill:hover:not(:disabled) {
+  color: #fff;
+  background: #384d64;
+  border-color: #384d64;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.accessCard .kdBtn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  min-height: 46px;
+}
+.accessCard .kdBtn.fill {
+  background: #bf3d34;
+  border-color: #bf3d34;
+}
+.accessCard .kdBtn.fill:hover {
+  background: #ad332a;
+  border-color: #ad332a;
+}
+.accessCard .cloudLogin {
+  background: #213246;
+  color: white;
+  border-color: #213246;
+  margin-top: 22px;
+  font-weight: 500;
+}
+.accessLine {
+  color: #88837b;
+  font-size: 12px;
+  gap: 14px;
+  margin: 17px 0 0;
+}
+.accessLine:before,
+.accessLine:after {
+  content: '';
+  flex: 1;
+  background: #e1ded7;
+  height: 1px;
+}
+.kdRow {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.kdRow > input:not([type='checkbox']) {
+  flex: 1;
+  min-width: 100px;
+}
+.between {
+  justify-content: space-between;
+}
+.end {
+  justify-content: flex-end;
+}
+.accessCard > .kdRow button:first-child {
+  color: #ad352d;
+  font-weight: 500;
+}
+.accessDemo {
+  margin: 25px 0 16px;
+  border: 1px solid #dedbd2;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  background: linear-gradient(120deg, #f4efe4, #fbf9f5);
+}
+.accessDemo:hover {
+  border-color: #bf9c7e;
+}
+.accessDemo span,
+.kdDoc > div,
+.kdDemo > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.accessDemo small,
+.kdDoc small,
+.kdDemo small,
+.kdSide small,
+.kdQuote small {
+  font-size: 12px;
+  color: #72777d;
+}
+.accessDemo > svg:first-child {
+  color: #a17444;
+  width: 23px;
+  height: 23px;
+}
+.accessInfo {
+  font-size: 12px;
+  color: #70767d;
+  gap: 6px;
+  justify-content: center;
+}
+.accessInfo svg {
+  width: 14px;
+  height: 14px;
+}
+.kdAlert {
+  background: #fff0ea;
+  border: 1px solid #efd5c7;
+  color: #a13c2e;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.kdTabs {
+  background: #f4f3ef;
+  padding: 4px;
+  border-radius: 9px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.accessCard .kdTabs {
+  margin-top: 18px;
+}
+.kdTabs button,
+.kdTabs a,
+.kdPill {
+  font-size: 13px;
+  padding: 7px 11px;
+  border-radius: 6px;
+  flex: 1;
+  white-space: nowrap;
+}
+.kdPill {
+  border: 1px solid #dedad4;
+}
+.kdTabs .chosen,
+.kdPill.chosen {
+  background: white;
+  box-shadow: 0 1px 4px #15273916;
+  color: #b73830;
+  font-weight: 600;
+}
+dialog.knowledgeDialog {
+  width: min(800px, 95vw);
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+}
+dialog.knowledgeDialog > div {
+  padding: 25px 30px 28px;
+}
+dialog.knowledgeDialog .sectionTitle {
+  margin: 0 0 19px;
+}
+.kdDoc {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid #e4e2de;
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.kdDoc.active,
+.kdQuote {
+  background: #f5f8f7;
+  border-color: #c5d6ce;
+}
+.kdDoc strong,
+.kdDemo strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.kdDoc > svg {
+  width: 24px;
+  height: 24px;
+  color: #8c7148;
+}
+.kdDoc > img {
+  width: 55px;
+  height: 55px;
+  border-radius: 6px;
+}
+.kdDoc button {
+  flex: none;
+  font-size: 12px;
+}
+.kdDemo,
+.kdQuote,
+.kdBlank {
+  background: #f8f5ee;
+  padding: 16px 18px;
+  border-radius: 9px;
+  flex-wrap: wrap;
+}
+.kdDemo > div {
+  min-width: 225px;
+}
+.kdQuote {
+  background: #f6f6f3;
+}
+.kdQuote p {
+  white-space: pre-wrap;
+  margin-top: 7px;
+  color: #454c56;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.kdQuote b {
+  color: #20354a;
+}
+.kdBlank {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 10px;
+  color: #64748b;
+}
+.kdDivider {
+  height: 1px;
+  background: #eeece6;
+}
+.kdGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.kdStack textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.kdStack video {
+  max-height: 260px;
+  background: #132333;
+}
+.kdColor {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #0001;
+}
+.kdBar {
+  font-size: 12px;
+  margin-bottom: 15px;
+  gap: 16px;
+  color: #5a6571;
+  flex-wrap: wrap;
+}
+.kdBar.private {
+  background: #eef2ef;
+  color: #2d554d;
+  border: 1px solid #dbe4df;
+  border-radius: 9px;
+  padding: 12px 16px;
+}
+.kdBar button:first-child {
+  font-weight: 600;
+}
+.kdBar svg,
+.kdSide svg,
+.kdRef svg {
+  width: 15px;
+  height: 15px;
+}
+.kdGrow {
+  flex: 1;
+}
+.kdSide {
+  border: 1px solid #e2d7c4;
+  padding: 10px 13px;
+  color: #4d483e;
+  text-align: left;
+  border-radius: 8px;
+  background: #f9f6ee;
+  justify-content: space-between;
+  width: 100%;
+  margin: 2px 0 15px;
+}
+.kdSide b {
+  font-size: 13px;
+  gap: 5px;
+  font-weight: 600;
+}
+.kdSide small {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.kdOpen {
+  color: #a0392d;
+}
+.kdOpen em {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 17px;
+  border-radius: 5px;
+  background: #f4e8e3;
+  padding: 0 5px;
+}
+.kdUser {
+  padding-left: 16px;
+  border-left: 1px solid #e1ded7;
+}
+.kdUser span {
+  max-width: 78px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.kdRef {
+  font-size: 12px;
+  color: #975635;
+  margin: 5px 0;
+}
+.kdHero {
+  position: absolute;
+  width: 58%;
+  right: -9%;
+  top: 50%;
+  border-radius: 50%;
+  outline: 1px solid #b9905a;
+  outline-offset: 9px;
+  box-shadow: 0 10px 45px #553a203d;
+  transform: translateY(-50%) rotate(-10deg);
+}
+.hero.hero-1 .heroArt {
+  opacity: 1;
+  mask-image: none;
+}
+.hero.hero-1 .relative {
+  max-width: 55%;
+  overflow-wrap: anywhere;
+}
+.kdHero + * {
+  display: none;
+}
+.kdLibrary input[type='file']::file-selector-button {
+  border-radius: 5px;
+  background: #ecece8;
+  padding: 5px 10px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+@media (max-width: 1350px) {
+  header .subtitle {
+    display: none;
+  }
+  header .topNav {
+    gap: 17px;
+  }
+}
+@media (max-width: 1010px) {
+  header .topNav {
+    gap: 13px;
+  }
+  header .topNav .kdHelp,
+  header .topNav .usageLink span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .accessPage {
+    display: block;
+  }
+  .accessScene {
+    position: relative;
+    height: 240px;
+    padding: 28px;
+    background-position: 65% 45%;
+  }
+  .accessScene:after {
+    inset: 12px;
+  }
+  .accessStory {
+    margin: 0;
+  }
+  .accessStory h1 {
+    font-size: 32px;
+    margin: 0;
+  }
+  .accessStory p,
+  .accessStory > div,
+  .accessCaption span {
+    display: none;
+  }
+  .accessCaption {
+    position: absolute;
+    bottom: 28px;
+    right: 26px;
+  }
+  .accessCaption a {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+  .accessRight {
+    padding: 32px 22px 44px;
+  }
+  .accessCard h1 {
+    font-size: 26px;
+  }
+  .accessTag {
+    display: none;
+  }
+  header .topNav button {
+    font-size: 12px;
+  }
+  header .topNav .kdUser span {
+    display: none;
+  }
+  header .topNav .kdUser .lucide,
+  header .topNav .kdLock .lucide {
+    display: block;
+  }
+  .kdBar {
+    gap: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .accessScene {
+    height: 188px;
+  }
+  .accessStory h1 {
+    font-size: 24px;
+  }
+  .accessRight {
+    padding-top: 15px;
+  }
+  .accessCard h1 {
+    font-size: 24px;
+  }
+  .accessCaption a {
+    font-size: 0;
+    gap: 0;
+  }
+  .accessCaption a svg + svg {
+    display: none;
+  }
+  .accessDemo {
+    margin-top: 18px;
+  }
+  header .brand {
+    letter-spacing: 0;
+    font-size: 16px;
+    gap: 4px;
+  }
+  header .topNav.ml-auto {
+    gap: 10px;
+  }
+  header .topNav .kdUser {
+    padding-left: 8px;
+  }
+  header .topNav .usageLink,
+  header .topNav .kdOpen em {
+    display: none;
+  }
+  .kdBar .kdGrow,
+  .kdBar.private .kdAccount {
+    display: none;
+  }
+  .kdBar {
+    margin-bottom: 11px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .kdBar.private {
+    padding: 9px;
+  }
+  .kdBar button {
+    gap: 4px;
+  }
+  .kdBar .lucide {
+    width: 14px;
+  }
+  .kdHero {
+    width: 65%;
+    right: -20%;
+  }
+  .kdDoc {
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 8px;
+  }
+  .kdDoc > div {
+    min-width: 60%;
+  }
+  .kdDoc > svg {
+    display: none;
+  }
+  .kdGrid {
+    grid-template-columns: 1fr;
+  }
+  .kdBtn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  dialog.knowledgeDialog > div {
+    padding: 18px 14px;
+  }
+  .kdTabs button {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+@media (max-width: 450px) {
+  header .topNav.ml-auto {
+    gap: 7px;
+  }
+  header .brand svg {
+    width: 24px;
+  }
+  header .brand {
+    font-size: 15px;
+  }
+  header .topNav button {
+    font-size: 11px;
+  }
+}
+
+.accessCard label,
+.kdStack label {
+  margin: 0;
+}
+.kdStack label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.choices .cardBody .kdRef {
+  margin: 4px 0 0;
+  padding: 3px 0;
+  border: 0;
+  justify-content: flex-start;
+  color: #8e6137;
+  background: transparent;
+  font-size: 12px;
+}
+.choices .cardBody .kdRef:hover {
+  color: var(--red);
+  background: transparent;
+}
+.choices .cardBody .kdRef svg {
+  width: 13px;
+  height: 13px;
+}
+aside {
+  overflow-y: auto;
+}
+aside .sideTitle {
+  margin-bottom: 14px;
+}
+aside label {
+  margin-top: 17px;
+}
+@media (min-width: 941px) and (max-height: 850px) {
+  .kdSide {
+    padding: 7px 11px;
+    margin: 0 0 9px;
+  }
+  .kdSide small {
+    display: none;
+  }
+  aside label {
+    margin: 12px 0 7px;
+  }
+}
+@media (min-width: 941px) and (max-height: 750px) {
+  aside .sideTitle {
+    margin-bottom: 8px;
+  }
+  aside label {
+    margin-top: 9px;
+  }
+  .kdSide {
+    padding-block: 5px;
+  }
+}
+
+.kdConcept {
+  width: min(100%, 460px);
+  border-radius: 12px;
+  margin: 20px auto;
+}
